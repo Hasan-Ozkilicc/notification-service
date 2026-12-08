@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Notification details</title>
+    <style>
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #999; padding: 4px 8px; text-align: left; }
+    </style>
+</head>
+<body>
+<h1 th:text="'Notification #' + ${notification.id}"></h1>
+
+<table>
+    <tr>
+        <th>Subject</th>
+        <td th:text="${notification.subject}"></td>
+    </tr>
+    <tr>
+        <th>Status</th>
+        <td th:text="${notification.status}"></td>
+    </tr>
+    <tr>
+        <th>Created at</th>
+        <td th:text="${#temporals.format(notification.createdAt, 'dd-MM-yyyy HH:mm:ss')}"></td>
+    </tr>
+    <tr>
+        <th>Sent at</th>
+        <td th:text="${notification.sentAt != null} ? ${#temporals.format(notification.sentAt, 'dd-MM-yyyy HH:mm:ss')} : '-'"></td>
+    </tr>
+</table>
+
+<h2>Recipients</h2>
+<ul>
+    <li th:each="recipient : ${notification.recipients}"
+        th:text="${recipient.type} + ': ' + ${recipient.address}"></li>
+</ul>
+
+<h2>Message</h2>
+<pre th:text="${notification.content}"></pre>
+
+<form th:if="${notification.status.name() != 'SENT'}"
+      th:action="@{/notifications/{id}/send(id=${notification.id})}" method="post">
+    <button type="submit">Send</button>
+</form>
+
+<p><a th:href="@{/notifications}">Back to list</a></p>
+</body>
+</html>

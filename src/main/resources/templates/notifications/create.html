@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>New notification</title>
+    <style>
+        .error { color: red; }
+    </style>
+</head>
+<body>
+<h1>New notification</h1>
+
+<form th:action="@{/notifications}" th:object="${form}" method="post">
+    <p class="error" th:each="error : ${#fields.globalErrors()}" th:text="${error}"></p>
+
+    <p>Separate multiple addresses with a comma.</p>
+
+    <p>
+        <label for="to">To:</label><br>
+        <input type="text" id="to" th:field="*{to}" size="60">
+    </p>
+    <p>
+        <label for="cc">Cc:</label><br>
+        <input type="text" id="cc" th:field="*{cc}" size="60">
+    </p>
+    <p>
+        <label for="bcc">Bcc:</label><br>
+        <input type="text" id="bcc" th:field="*{bcc}" size="60">
+    </p>
+    <p>
+        <label for="subject">Subject:</label><br>
+        <input type="text" id="subject" th:field="*{subject}" size="60">
+        <span class="error" th:if="${#fields.hasErrors('subject')}" th:errors="*{subject}"></span>
+    </p>
+    <p>
+        <label for="content">Message:</label><br>
+        <textarea id="content" th:field="*{content}" rows="8" cols="60"></textarea>
+        <span class="error" th:if="${#fields.hasErrors('content')}" th:errors="*{content}"></span>
+    </p>
+
+    <button type="submit">Create</button>
+</form>
+
+<p><a th:href="@{/notifications}">Back to list</a></p>
+</body>
+</html>

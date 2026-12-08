@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Notifications</title>
+    <style>
+        table { border-collapse: collapse; }
+        th, td { border: 1px solid #999; padding: 4px 8px; }
+    </style>
+</head>
+<body>
+<h1>Notifications</h1>
+
+<p><a th:href="@{/notifications/new}">Create new notification</a></p>
+
+<p th:if="${notifications.isEmpty()}">There are no notifications yet.</p>
+
+<table th:unless="${notifications.isEmpty()}">
+    <tr>
+        <th>ID</th>
+        <th>Subject</th>
+        <th>Status</th>
+        <th>Created at</th>
+        <th></th>
+    </tr>
+    <tr th:each="notification : ${notifications}">
+        <td th:text="${notification.id}"></td>
+        <td th:text="${notification.subject}"></td>
+        <td th:text="${notification.status}"></td>
+        <td th:text="${#temporals.format(notification.createdAt, 'dd-MM-yyyy HH:mm')}"></td>
+        <td><a th:href="@{/notifications/{id}(id=${notification.id})}">Details</a></td>
+    </tr>
+</table>
+</body>
+</html>
